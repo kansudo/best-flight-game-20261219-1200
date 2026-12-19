@@ -1,0 +1,39 @@
+/* Skyward Post: stamped-paper panels over a teal sea, brass instrument trim. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0a2e3f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#game:active { cursor: grabbing; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#overlay { position: fixed; inset: 0; pointer-events: none; }
+.panel {
+  pointer-events: auto; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(880px, 94vw); max-height: 94vh; overflow: auto; box-sizing: border-box;
+  background: linear-gradient(160deg, rgba(9,38,50,.93), rgba(13,64,76,.92));
+  border: 2px solid rgba(255,209,102,.75); border-radius: 20px; color: #f4f1de;
+  padding: 26px 34px 22px; box-shadow: 0 24px 70px rgba(0,0,0,.5); text-align: center;
+}
+.panel h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(40px, 6.4vw, 68px); margin: 0; letter-spacing: .04em; color: #fff8e6; text-shadow: 0 3px 0 rgba(188,71,73,.75); }
+.panel h2 { font-family: Georgia, serif; font-size: 34px; margin: 0 0 6px; color: #fff8e6; }
+.tagline { font-size: 18px; margin: 4px 0 2px; color: #ffe5b4; }
+.density { font-weight: 800; font-size: clamp(15px, 2.2vw, 20px); color: #ffd166; margin: 10px 0 14px; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+button {
+  pointer-events: auto; font: inherit; cursor: pointer; border-radius: 12px; border: 1.6px solid rgba(255,209,102,.55);
+  background: rgba(255,248,230,.08); color: #f4f1de; padding: 10px 12px; text-align: left;
+}
+button:hover, button:focus-visible { background: rgba(255,209,102,.22); outline: 2px solid #ffd166; }
+button b { display: block; font-size: 16.5px; color: #fff8e6; }
+button span { font-size: 13px; color: #bfe3dd; }
+button.selected { background: rgba(228,87,46,.4); border-color: #ffb703; }
+.row { display: flex; gap: 10px; justify-content: center; align-items: stretch; flex-wrap: wrap; margin-top: 12px; }
+.big { font-size: 20px; font-weight: 800; text-align: center; background: #e4572e; border-color: #ffd166; color: #fff; padding: 13px 34px; }
+.big:hover { background: #f0653a; }
+.plane-picker { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 6px 0 2px; }
+.plane-picker button { text-align: center; font-size: 13px; padding: 7px 10px; }
+.plane-picker button.locked { opacity: .45; }
+.controls { font-size: 14.5px; color: #d7ece8; margin: 12px 0 0; line-height: 1.55; }
+.controls b { color: #ffd166; }
+.stars { font-size: 44px; letter-spacing: .18em; color: #ffd166; margin: 6px 0; }
+.stars .dim { color: rgba(255,255,255,.25); }
+.result-grid { display: flex; gap: 22px; justify-content: center; font-size: 16px; margin: 10px 0; flex-wrap: wrap; }
+.result-grid b { color: #ffd166; display: block; font-size: 22px; }
+@media (max-width: 720px) { .modes { grid-template-columns: repeat(2, 1fr); } .panel { padding: 18px; } }
